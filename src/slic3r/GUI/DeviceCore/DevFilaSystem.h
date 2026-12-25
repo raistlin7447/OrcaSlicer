@@ -1,5 +1,4 @@
 #pragma once
-#include <cstdint>
 #include "libslic3r/CommonDefs.hpp"
 #include <nlohmann/json.hpp>
 
@@ -226,7 +225,6 @@ public:
 
     // slots
     int   GetSlotCount() const;
-    bool  IsTrayBitSet(std::uint64_t mask, int slot_id) const;
     DevAmsTray* GetTray(const std::string& tray_id) const;
     const std::map<std::string, DevAmsTray*>& GetTrays() const { return m_trays; }
 
