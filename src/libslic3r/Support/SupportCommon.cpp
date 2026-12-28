@@ -2373,6 +2373,9 @@ void generate_support_toolpaths(
                             base_layer.polygons_to_extrude(), base_layer.layer->solid_polygons, flow,
                             support_layer.object()->print()->config(), config, base_layer.layer),
                             flow, support_params, organic_double_walls ? &base_layer.layer->double_walls : nullptr);
+                    if (! base_layer.layer->ribs.empty())
+                        extrusion_entities_append_paths(base_layer.extrusions, base_layer.layer->ribs,
+                            ExtrusionRole::erSupportMaterial, flow.mm3_per_mm(), flow.width(), flow.height());
                     // The trees under the roofs over the inside of the body, as loops going inward and beads along the
                     // middle of the gaps they leave open, see organic_generate_inner_tree_paths(): a loop shorter than
                     // a line is a dot. They fuse by a quarter of a line with what this layer prints beside them, its

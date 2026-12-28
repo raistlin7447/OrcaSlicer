@@ -522,6 +522,8 @@ set(lisbslic3r_sources
     SourceDateEpoch.hpp
     Support/BeltFloorContext.cpp
     Support/BeltFloorContext.hpp
+    Support/OrganicRibs.cpp
+    Support/OrganicRibs.hpp
     Support/OrganicToolpaths.cpp
     Support/OrganicToolpaths.hpp
     Support/SupportCommon.cpp

@@ -32,6 +32,7 @@
 #include "libslic3r/Support/TreeModelVolumes.hpp"
 #include "libslic3r/Support/SupportParameters.hpp"
 #include "libslic3r/Support/SupportLayer.hpp"
+#include "OrganicRibs.hpp"
 #include "OrganicToolpaths.hpp"
 #include "SupportCommon.hpp"
 #include "libslic3r/Surface.hpp"
@@ -8320,10 +8321,11 @@ static void generate_support_areas(Print &print, TreeSupport* tree_support, cons
                         }), base_interface_layers.end());
                 }
                 if (hollow) {
-                    organic_grow_trees_inside_hollow_bodies(bodies, roofs, model_of, config, reach,
-                        support_params.first_layer_flow.scaled_width(), roof_angles, throw_on_cancel, base_roofs,
-                        base_angles, model_near_of, roof_loop_clip, roof_flow.scaled_width(),
-                        volumes.getSupportBlockers(), first_layer_gap);
+                    std::vector<Polylines> ribs = organic_grow_ribs(bodies, roofs, model_of, config.support_line_width, reach,
+                        roof_angles, throw_on_cancel);
+                    for (size_t i = 0; i < bodies.size(); ++ i)
+                        if (bodies[i] != nullptr)
+                            bodies[i]->ribs = std::move(ribs[i]);
                     // On a belt the first layer is no flange on the bed, see generate_support_toolpaths(): a lone foot is
                     // printed as the feet of the trees are.
                     if (! volumes.m_belt_floor.empty())

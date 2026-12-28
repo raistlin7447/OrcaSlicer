@@ -12,6 +12,7 @@
 #include "../libslic3r.h"
 #include "../ClipperUtils.hpp"
 #include "../Polygon.hpp"
+#include "../Polyline.hpp"
 
 namespace Slic3r {
 
@@ -133,6 +134,8 @@ public:
 	// layer prints beside it, would not hold what they hold, see organic_fill_first_layer(), and on a belt the lone
 	// feet too.
 	Polygons inner_trees;
+	// Organic: the ribs inside a hollow body, see organic_grow_ribs().
+	Polylines ribs;
 	// Organic, on the first layer: the feet grown under what the layer above prints over the inside of a body, which
 	// start no tree. Printed separately from the sparse flange where its lines, with the interfaces the layer prints
 	// beside it, would not hold that, see organic_fill_first_layer().
